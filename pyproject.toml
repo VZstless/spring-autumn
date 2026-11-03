@@ -1,13 +1,18 @@
 [project]
 name = "spring-autumn"
 version = "0.1.0"
-description = "Add your description here"
+description = "春秋胡言乱语生成器：在本机从零训练的小模型"
 readme = "README.md"
 authors = [
     { name = "VZstless", email = "i@vzstless.moe" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.4",
+    "rich>=15.0.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+]
 
 [project.scripts]
 spring-autumn = "spring_autumn:main"
