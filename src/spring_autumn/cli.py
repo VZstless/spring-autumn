@@ -25,10 +25,13 @@ def _load(args) -> Bundle:
 def _render(result, *, debug: bool = False) -> None:
     if debug:
         console.print(
-            f"[dim]风格={result.style.name} 古语={result.gloss} "
-            f"关键词={'、'.join(result.keywords)} 种子={result.seed}[/dim]"
+            f"[dim]风格={result.style.name} 关键词={'、'.join(result.keywords)} "
+            f"种子={result.seed}"
+            + (f" 引={result.retrieved}" if result.retrieved else "")
+            + "[/dim]"
         )
     console.print(f"[bold cyan]问[/bold cyan]：{result.query}")
+    console.print(f"[dim]题[/dim]：{result.gloss}")
     console.print(
         Panel(
             result.text,
@@ -170,10 +173,10 @@ def build_parser() -> argparse.ArgumentParser:
     say = sub.add_parser("say", help="生成一句")
     say.add_argument("text", help="你想说的话")
     say.add_argument("--style", type=int, default=None, help="固定风格编号")
-    say.add_argument("--temperature", type=float, default=0.95)
-    say.add_argument("--top-k", type=int, default=60)
-    say.add_argument("--repetition-penalty", type=float, default=1.12)
-    say.add_argument("--candidates", type=int, default=3)
+    say.add_argument("--temperature", type=float, default=0.8)
+    say.add_argument("--top-k", type=int, default=40)
+    say.add_argument("--repetition-penalty", type=float, default=1.1)
+    say.add_argument("--candidates", type=int, default=4)
     say.add_argument("--seed", type=int, default=None)
     say.add_argument("--plain", action="store_true", help="只输出正文")
     say.add_argument("--debug", action="store_true")
@@ -182,10 +185,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     chat = sub.add_parser("chat", help="交互式对话")
     chat.add_argument("--style", type=int, default=None)
-    chat.add_argument("--temperature", type=float, default=0.95)
-    chat.add_argument("--top-k", type=int, default=60)
-    chat.add_argument("--repetition-penalty", type=float, default=1.12)
-    chat.add_argument("--candidates", type=int, default=3)
+    chat.add_argument("--temperature", type=float, default=0.8)
+    chat.add_argument("--top-k", type=int, default=40)
+    chat.add_argument("--repetition-penalty", type=float, default=1.1)
+    chat.add_argument("--candidates", type=int, default=4)
     chat.add_argument("--debug", action="store_true")
     common(chat)
     chat.set_defaults(func=cmd_chat)

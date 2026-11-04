@@ -16,6 +16,7 @@ from .corpus import load_corpus
 from .dataset import ChunkDataset, build_dataset, make_sampler
 from .generate import Bundle, sample_continuation
 from .model import ModelConfig, SpringAutumnGPT
+from .retrieval import build_sentence_bank, save_sentence_bank
 from .styles import build_styles, load_styles, save_styles, style_stats
 from .tokenizer import CharTokenizer, build_tokenizer
 
@@ -89,7 +90,7 @@ def _sample_preview(
     model.eval()
     for style in (styles[0], styles[-1]):
         seed = style.frame.format("今日之事")
-        text = sample_continuation(
+        text, _ = sample_continuation(
             bundle,
             seed,
             style.id,
@@ -97,6 +98,7 @@ def _sample_preview(
             temperature=0.9,
             top_k=50,
             min_new_tokens=35,
+            min_sentences=2,
         )
         text = text.replace("\n", "").strip()
         console.print(f"[dim]样本[/dim] [bold]{style.name}[/bold] [dim]{seed}[/dim]")
@@ -149,6 +151,11 @@ def train(args: argparse.Namespace) -> Path:
         )
         save_styles(styles, styles_path)
         tokenizer.save(tokenizer_path)
+
+    console.print("[bold]句子库[/bold] 为检索式开头准备语料句 ...")
+    bank = build_sentence_bank(corpus, len(styles), seed=args.seed)
+    save_sentence_bank(bank, artifacts / "sentences.json")
+    console.print(f"  {len(bank)} 句")
 
     config = _make_config(tokenizer, args)
     (artifacts / "config.json").write_text(
