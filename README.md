@@ -115,4 +115,4 @@ artifacts/            训练产物（已在 .gitignore 中忽略，不会进 git
 
 ## 语料
 
-`static/春秋/` 中的文本来自四库全书系统，共 122 部、约 2065 万字。
+`static/春秋/` 中的文本来自[daizhige](https://github.com/garychowcmu/daizhigev20)，共 122 部、约 2065 万字。
